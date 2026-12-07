@@ -25,23 +25,23 @@
 
 					if (cutInfo.pawn is null) continue; // Should I get rid of pawns that are killed?
 
-					Log.Message($"For {cutInfo.pawn} adding hediff at {cutInfo.hediffSeverity} on {cutInfo.bodyPart}");
+					//Log.Message($"For {cutInfo.pawn} adding hediff at {cutInfo.hediffSeverity} on {cutInfo.bodyPart}");
 
 					if (DropAnyProstheticIfPresent(cutInfo))
 						continue;
 
 					if (cutInfo.bodyPart.def.hitPoints <= cutInfo.hediffSeverity)
 					{
-						Log.Message("Slash destroyed bodypart");
+						//Log.Message("Slash destroyed bodypart");
 						// Not null means the part is missing
 						if (cutInfo.pawn.health.hediffSet.GetMissingPartFor(cutInfo.bodyPart) is HediffWithComps hediff)
 						{
-							Log.Message("Trying to find parent bionic");
+							//Log.Message("Trying to find parent bionic");
 							var foundPart = PartOrAnyAncestorHasDirectlyAddedParts(cutInfo.pawn, cutInfo.bodyPart);
 							if (foundPart is not null)
 							{
 								DropBionicOnPart(cutInfo.pawn, foundPart);
-								Log.Message("Found");
+								//Log.Message("Found");
 							}
 
 							// Only make it bleed if the parent is there. Can't make a toe bleed if the whole leg is gone.
@@ -51,7 +51,7 @@
 					}
 					else
 					{
-						Log.Message("Slash only injured");
+						//Log.Message("Slash only injured");
 
 						if (cutInfo.pawn.health.hediffSet.GetMissingPartFor(cutInfo.bodyPart) is null)
 						{

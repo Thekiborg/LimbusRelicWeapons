@@ -22,6 +22,7 @@
                 </capacities>
                 <power>18</power>
                 <cooldownTime>1.4</cooldownTime>
+                <chanceFactor>2</chanceFactor>
             </li>
         </tools>
         <comps>
